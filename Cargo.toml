@@ -1,0 +1,30 @@
+[package]
+name = "vethrs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+k256 = { version = "0.13", features = ["ecdsa"] }
+rand_core = "0.6"
+rand_chacha = "0.3"
+rayon = "1.10"
+hex = "0.4"
+tiny-keccak = { version = "2", features = ["keccak"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false
+overflow-checks = false
+panic = "abort"
+incremental = false
+strip = "symbols"
+
+[profile.release-debug]
+inherits = "release"
+debug = 1
+strip = "none"
+
+[build]
+rustflags = ["-C", "target-cpu=native"]
